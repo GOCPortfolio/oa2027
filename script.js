@@ -37,11 +37,6 @@ const CONFIG = {
       // Exact address as Google Maps shows it (so the pin lands correctly):
       mapQuery: "providence bustop, Joseph Ayoade avenue, Alao Akala Road, behind Lof-Gas, Akobo, Ibadan 200132, Oyo",
       mapsUrl: "https://maps.app.goo.gl/Q1cpNuDoJvPmxgbo8"   // optional pasted link; leave "" to build from mapQuery
-    },
-    reception: {
-      tag: "Reception", name: "", sub: "", address: "", time: "",
-      mapQuery: "", mapsUrl: "",
-      tbc: "Reception venue and details will be announced soon."
     }
   },
 
@@ -54,22 +49,6 @@ const CONFIG = {
 
   // Leave names empty to hide this section.
   fatherOfTheDay: { names: "", role: "" },
-
-  story: {
-    intro: "[Add your opening line here]",
-    moments: [
-      { label: "Where it began", title: "The Day We Met",
-        text: "We met at a mutual friend's mum's birthday party.",
-        photo: "g-purple-doorway" },
-      { label: "[Moment two label]", title: "[Moment two title]",
-        text: "[Write the second moment of your story here, in your own words.]",
-        photo: "g-blue-lean" },
-      { label: "[Moment three label]", title: "[Moment three title]",
-        text: "[Write the third moment of your story here, in your own words.]",
-        photo: "g-white-lean" }
-    ],
-    closing: "[Add your closing line here]"
-  },
 
   toast: [
     "Lord, we thank You for the love that brought these two hearts together.",
@@ -473,7 +452,8 @@ const CONFIG = {
     return h('article', { class: 'venue reveal' }, inner);
   }
   var vg = $('#venueGrid');
-  vg.appendChild(venueCard(C.venues.ceremony)); vg.appendChild(venueCard(C.venues.reception));
+  vg.appendChild(venueCard(C.venues.ceremony));
+  if (C.venues.reception && C.venues.reception.name) vg.appendChild(venueCard(C.venues.reception));
 
   /* father of the day */
   if (C.fatherOfTheDay.names) {
@@ -481,23 +461,10 @@ const CONFIG = {
   }
 
   /* ---------- 7. story + gallery ---------- */
-  var galBy = {};
-  C.gallery.forEach(function (g) { galBy[g.f] = g; });
-  var momentsEl = $('#moments');
-  C.story.moments.forEach(function (m) {
-    var g = galBy[m.photo];
-    var li = h('li', { class: 'moment reveal' },
-      h('p', { class: 'moment-label' + (m.label.charAt(0) === '[' ? ' is-placeholder' : ''), text: m.label }),
-      h('h3', { class: 'moment-title' + (m.title.charAt(0) === '[' ? ' is-placeholder' : ''), text: m.title }),
-      h('p', { class: 'moment-text' + (m.text.charAt(0) === '[' ? ' is-placeholder' : ''), text: m.text }));
-    if (g) li.appendChild(h('div', { class: 'moment-photo' }, h('img', { src: 'assets/' + g.f + '-sm.webp', width: g.w, height: g.h, alt: g.alt, loading: 'lazy', decoding: 'async' })));
-    momentsEl.appendChild(li);
-  });
-
-  var masonry = $('#masonry');
+    var masonry = $('#masonry');
   C.gallery.forEach(function (g, i) {
     var b = h('button', { class: 'g-btn', type: 'button', 'aria-label': 'Open photo ' + (i + 1) + ' of ' + C.gallery.length + ': ' + g.alt },
-      h('img', { src: 'assets/' + g.f + '-sm.webp', width: g.w, height: g.h, alt: g.alt, loading: 'lazy', decoding: 'async' }));
+      h('img', { 'data-lazy': 'assets/' + g.f + '-sm.webp', width: g.w, height: g.h, alt: g.alt, decoding: 'async' }));
     b.addEventListener('click', function () { openLb(i); });
     masonry.appendChild(h('li', { class: 'reveal' }, b));
   });

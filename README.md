@@ -16,8 +16,7 @@ Live address (after you publish): https://gocportfolio.github.io/oa2027/
 
 ## 2. Things still waiting for your words (search for `[` in script.js)
 
-- Story: opening line, moment 2, moment 3, closing line
-- Reception venue and address (shows "To be announced" until filled)
+- (Reception and Story sections were removed at your request.)
 - Parking and accommodation answers (FAQ)
 - Father of the Day (section is hidden until you add names)
 - Length of the event (set to 4 hours for the calendar entry; change `durationHours`)
